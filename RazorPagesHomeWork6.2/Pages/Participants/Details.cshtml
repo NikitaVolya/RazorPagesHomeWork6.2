@@ -1,0 +1,16 @@
+﻿@page "{id:int}"
+@model RazorPagesHomeWork6._2.Pages.Participants.DetailsModel
+@{
+    ViewData["Title"] = "Participant Details";
+}
+
+<h2>@Model.Participant.FullName</h2>
+<p><strong>Email:</strong> @Model.Participant.Email</p>
+
+<h4>Registered Events</h4>
+<ul>
+    @foreach (var e in Model.Participant.Events)
+    {
+        <li>@e.Title (@e.Date.ToShortDateString()) — @e.Location</li>
+    }
+</ul>

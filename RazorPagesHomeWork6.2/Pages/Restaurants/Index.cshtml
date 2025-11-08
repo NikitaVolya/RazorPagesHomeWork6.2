@@ -1,0 +1,39 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Restaurants";
+}
+
+<h2>Restaurants</h2>
+
+<form method="get">
+    <input type="text" name="Search" value="@Model.Search" placeholder="Search by name" />
+    <button type="submit">Search</button>
+</form>
+
+<a asp-page="./Index" asp-route-sortOrder="price">Sort by Average Dish Price</a>
+
+@foreach (var restaurant in Model.Restaurants)
+{
+    <div class="card my-3 p-3 border rounded">
+        <h3>@restaurant.Name</h3>
+        <p>@restaurant.Address</p>
+        <ul>
+            @foreach (var dish in restaurant.Dishes)
+            {
+                <li>
+                    @dish.Title — @dish.Price €
+                    (@string.Join(", ", dish.DishCategories.Select(dc => dc.Category.Name)))
+                </li>
+            }
+        </ul>
+    </div>
+}
+
+<div class="pagination">
+    @if (Model.Page > 1)
+    {
+        <a asp-page="./Index" asp-route-page="@(Model.Page - 1)">Previous</a>
+    }
+    <a asp-page="./Index" asp-route-page="@(Model.Page + 1)">Next</a>
+</div>

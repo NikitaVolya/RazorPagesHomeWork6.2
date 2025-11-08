@@ -1,0 +1,32 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Dishes";
+}
+
+<h2>Dishes</h2>
+
+<form method="get">
+    <select name="CategoryId" onchange="this.form.submit()">
+        <option value="">-- Filter by category --</option>
+        @foreach (var cat in Model.Categories)
+        {
+            <option value="@cat.Id" selected="@(cat.Id == Model.CategoryId)">
+                @cat.Name
+            </option>
+        }
+    </select>
+</form>
+
+<ul>
+    @foreach (var dish in Model.Dishes)
+    {
+        <li>
+            <strong>@dish.Title</strong> — @dish.Price €
+            <br />
+            Restaurant: <em>@dish.Restaurant.Name</em>
+            <br />
+            Categories: @string.Join(", ", dish.DishCategories.Select(dc => dc.Category.Name))
+        </li>
+    }
+</ul>

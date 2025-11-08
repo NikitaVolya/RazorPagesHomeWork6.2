@@ -1,0 +1,48 @@
+﻿@page
+@model RazorPagesHomeWork6._2.Pages.Events.IndexModel
+@{
+    ViewData["Title"] = "Events List";
+}
+
+<h1 class="mb-3">Events</h1>
+
+<form method="get" class="mb-3 d-flex gap-2">
+    <input type="text" name="search" value="@Model.CurrentFilter" class="form-control" placeholder="Search by title or location" />
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+<a asp-page="./Index" asp-route-sortOrder="count" class="btn btn-secondary mb-3">Sort by Participants Count</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Date</th>
+            <th>Location</th>
+            <th>Participants</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model.Events)
+        {
+            <tr>
+                <td>@e.Title</td>
+                <td>@e.Date.ToShortDateString()</td>
+                <td>@e.Location</td>
+                <td>@e.Participants.Count</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<nav>
+    <ul class="pagination">
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                <a class="page-link" asp-route-page="@i">@i</a>
+            </li>
+        }
+    </ul>
+
+</nav>
